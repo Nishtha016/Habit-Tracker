@@ -76,21 +76,28 @@
 
     .calendar {
       display: grid;
-      grid-template-columns: repeat(7, 20px);
+      grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       margin-top: 12px;
     }
 
     .day {
-      width: 20px;
-      height: 20px;
+      width: 30px;
+      height: 30px;
       background: #ddd;
       border-radius: 4px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      user-select: none;
     }
 
     .day.done {
       background: #4CAF50;
+      color: white;
     }
   </style>
 </head>
@@ -139,7 +146,7 @@
           <div class="calendar">
             ${habit.days.map((done, dayIndex) =>
               `<div class="day ${done ? "done" : ""}" 
-                    onclick="toggleDay(${index},${dayIndex + 1})"></div>`
+                    onclick="toggleDay(${index},${dayIndex})">${dayIndex+1}</div>`
             ).join("")}
           </div>
         `;
@@ -152,7 +159,7 @@
       e.preventDefault();
       habits.push({
         name: input.value,
-        days: new Array(30).fill(false) // 30-day streak calendar
+        days: new Array(31).fill(false) // 31-day calendar
       });
       input.value = "";
       saveHabits();
@@ -178,3 +185,4 @@
   </script>
 </body>
 </html>
+
